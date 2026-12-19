@@ -1,6 +1,6 @@
 @php
     $nav = [
-        ['About', route('home').'#about', false],
+        ['About', route('about'), request()->routeIs('about')],
         ['Services', route('services'), request()->routeIs('services')],
         ['Pricing', route('home').'#pricing', false],
         ['Insights', route('insights'), request()->routeIs('insights', 'post')],

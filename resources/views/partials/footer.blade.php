@@ -19,10 +19,12 @@
             <div class="lg:col-span-2 flex flex-col gap-space-md">
                 <span class="font-label-md text-label-md uppercase tracking-widest text-surface-variant">Company</span>
                 <ul class="flex flex-col gap-space-sm font-body-md text-body-md">
-                    <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('home') }}#about">About</a></li>
+                    <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('about') }}">About</a></li>
                     <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('services') }}">Services</a></li>
                     <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('insights') }}">Insights</a></li>
                     <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('home') }}#faq">FAQ</a></li>
+                    <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('privacy') }}">Privacy Policy</a></li>
+                    <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('terms') }}">Terms & Conditions</a></li>
                 </ul>
             </div>
 
@@ -31,7 +33,7 @@
                 <ul class="flex flex-col gap-space-sm font-body-md text-body-md">
                     <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('home') }}#pricing">Pricing</a></li>
                     <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('services') }}#contact">Contact</a></li>
-                    <!-- <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('sitemap') }}">Sitemap</a></li> -->
+                    <li class="list-none"><a class="text-inverse-on-surface hover:text-primary-fixed transition-colors" href="{{ route('sitemap') }}">Sitemap</a></li>
                 </ul>
             </div>
 

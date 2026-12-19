@@ -53,7 +53,7 @@ Route::prefix('admin')->group(function () {
         });
 
         Route::middleware('perm:pages.manage')->group(function () {
-            Route::apiResource('pages', PageController::class)->only(['index', 'show', 'update']);
+            Route::apiResource('pages', PageController::class)->only(['index', 'show', 'store', 'update']);
         });
 
         Route::middleware('perm:inquiries.manage')->group(function () {

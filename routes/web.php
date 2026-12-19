@@ -9,6 +9,9 @@ Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/services', [SiteController::class, 'services'])->name('services');
 Route::get('/insights', [SiteController::class, 'insights'])->name('insights');
 Route::get('/insights/{slug}', [SiteController::class, 'post'])->name('post');
+Route::get('/about', [SiteController::class, 'about'])->name('about');
+Route::get('/privacy-policy', [SiteController::class, 'privacy'])->name('privacy');
+Route::get('/terms-and-conditions', [SiteController::class, 'terms'])->name('terms');
 Route::post('/quote', [SiteController::class, 'quote'])->middleware('throttle:5,1')->name('quote');
 
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');

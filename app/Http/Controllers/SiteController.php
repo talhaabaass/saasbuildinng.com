@@ -6,6 +6,7 @@ use App\Models\ContentItem;
 use App\Models\Faq;
 use App\Models\Inquiry;
 use App\Models\Package;
+use App\Models\Page;
 use App\Models\Post;
 use App\Models\Service;
 use App\Models\Setting;
@@ -71,6 +72,21 @@ class SiteController extends Controller
             ]),
             'posts' => $posts,
         ]);
+    }
+
+    public function privacy()
+    {
+        return $this->legalPage('privacy-policy', 'Privacy Policy');
+    }
+
+    public function about()
+    {
+        return $this->legalPage('about', 'About');
+    }
+
+    public function terms()
+    {
+        return $this->legalPage('terms-and-conditions', 'Terms & Conditions');
     }
 
     public function post(string $slug)
@@ -188,5 +204,21 @@ class SiteController extends Controller
                 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f->answer],
             ])->all(),
         ];
+    }
+
+    private function legalPage(string $slug, string $fallbackTitle)
+    {
+        $page = Page::bySlug($slug);
+        abort_unless($page, 404);
+
+        return view('site.legal', [
+            'seo' => SeoMeta::for($slug, [
+                'schema' => [SeoMeta::breadcrumb([
+                    ['Home', url('/')],
+                    [$page->title ?: $fallbackTitle, url()->current()],
+                ])],
+            ]),
+            'page' => $page,
+        ]);
     }
 }

@@ -4,8 +4,9 @@ namespace App\Http\Controllers\Api;
 
 use App\Models\Page;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Validation\Rule;
 
-/** Per-page SEO metadata (list + update only; pages themselves are fixed routes). */
+/** Fixed public page metadata and editable content. */
 class PageController extends CrudController
 {
     protected string $modelClass = Page::class;
@@ -14,6 +15,10 @@ class PageController extends CrudController
     {
         return [
             'title' => ['required', 'string', 'max:190'],
+            'slug' => $model
+                ? ['sometimes', 'string', Rule::in(['about', 'privacy-policy', 'terms-and-conditions'])]
+                : ['required', 'string', Rule::in(['about', 'privacy-policy', 'terms-and-conditions']), Rule::unique('pages', 'slug')],
+            'content' => ['nullable', 'string'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:500'],
             'canonical_url' => ['nullable', 'url', 'max:500'],

@@ -68,7 +68,7 @@
       <span class="material-symbols-outlined text-[20px] mt-0.5" style="color:${col}">${icon}</span>
       <div class="flex-1 min-w-0"><div class="flex justify-between gap-3"><span class="font-body-sm text-body-sm font-semibold text-text-primary">${esc(c.label)}</span><span class="font-label-numeric text-label-numeric text-secondary shrink-0">${c.points}/${c.max}</span></div>
       <p class="font-body-sm text-body-sm text-secondary">${esc(c.message)}</p>
-      ${showFix && c.fix && c.status !== 'pass' ? `<a href="${esc(c.fix)}" class="font-body-sm text-body-sm font-semibold text-primary hover:underline">Fix this →</a>` : ''}</div></li>`;
+      ${showFix && c.fix && c.status !== 'pass' ? `<button type="button" data-route="${esc(c.fix.replace(/^#/, ''))}" class="font-body-sm text-body-sm font-semibold text-primary hover:underline">Fix this →</button>` : ''}</div></li>`;
   }
   const header = (title, sub = '', actions = '') => `<div class="flex flex-wrap items-end justify-between gap-4 mb-6"><div><h1 class="font-headline-md text-headline-md text-text-primary">${title}</h1>${sub ? `<p class="font-body-sm text-body-sm text-secondary mt-1">${sub}</p>` : ''}</div><div class="flex gap-2">${actions}</div></div>`;
   const loading = () => { view.innerHTML = '<div class="text-secondary py-12 text-center">Loading…</div>'; };
@@ -101,7 +101,7 @@
             <span class="font-headline-sm text-headline-sm font-semibold text-text-primary">Admin</span>
           </div>
           <nav class="flex-1 p-3 flex flex-col gap-1" id="nav">
-            ${NAV.filter((n) => !n[3].length || can(...n[3])).map(([k, icon, label]) => `<a data-k="${k}" href="#/${k}" class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-low font-body-sm text-body-sm"><span class="material-symbols-outlined text-[20px]">${icon}</span>${label}</a>`).join('')}
+            ${NAV.filter((n) => !n[3].length || can(...n[3])).map(([k, icon, label]) => `<button type="button" data-k="${k}" data-route="/${k}" class="w-full flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-low font-body-sm text-body-sm"><span class="material-symbols-outlined text-[20px]">${icon}</span>${label}</button>`).join('')}
           </nav>
           <div class="p-3 border-t border-border-hairline flex flex-col gap-1">
             <a href="/" target="_blank" class="flex items-center gap-3 px-3 py-2.5 text-on-surface-variant hover:bg-surface-container-low font-body-sm text-body-sm"><span class="material-symbols-outlined text-[20px]">open_in_new</span>View website</a>
@@ -113,17 +113,21 @@
             <button id="burger" class="lg:hidden w-9 h-9 border border-border-subtle flex items-center justify-center"><span class="material-symbols-outlined">menu</span></button>
             <span class="hidden lg:block font-body-sm text-body-sm text-secondary">Signed in as <strong class="text-text-primary">${esc(user.name)}</strong> <span class="ml-1 px-2 py-0.5 bg-accent-emerald-soft text-accent-emerald-deep font-label-md text-label-md uppercase">${esc(user.role_label || user.role)}</span></span>
             <span class="lg:hidden font-headline-sm text-headline-sm font-semibold">Admin</span>
-            <a href="#/account" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-semibold">${esc((user.name || 'A')[0].toUpperCase())}</a>
+            <button type="button" data-route="/account" class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-semibold">${esc((user.name || 'A')[0].toUpperCase())}</button>
           </div>
           <main id="view" class="p-4 lg:p-8 max-w-6xl"></main>
         </div>
       </div>`;
     view = $('#view');
+    $('#app').onclick = (e) => {
+      const b = e.target.closest('[data-route]');
+      if (b) goto(b.dataset.route);
+    };
     $('#logout').onclick = async () => { try { await api('/logout', { method: 'POST' }); } catch (e) { /* ignore */ } signOutLocal(); };
     $('#burger').onclick = () => $('#side').classList.toggle('hidden');
   }
   function markNav(key) {
-    $$('#nav a').forEach((a) => {
+    $$('#nav [data-route]').forEach((a) => {
       const on = a.dataset.k === key;
       a.className = 'flex items-center gap-3 px-3 py-2.5 font-body-sm text-body-sm ' + (on ? 'bg-accent-emerald-soft text-accent-emerald-deep font-semibold' : 'text-on-surface-variant hover:bg-surface-container-low');
     });
@@ -230,7 +234,7 @@
       fields: [], defaults: { is_active: true, sort_order: 0 },
     },
   };
-  const redirectTabs = (active) => `<div class="flex gap-2 mb-5">${[['redirects', 'Redirects', '/redirects'], ['404', '404 errors', '/redirects/404']].map(([k, l, h]) => `<a href="#${h}" class="px-4 py-2 font-body-sm text-body-sm font-semibold ${active === k ? 'bg-text-primary text-surface-clean' : BTN_LIGHT}">${l}</a>`).join('')}</div>`;
+  const redirectTabs = (active) => `<div class="flex gap-2 mb-5">${[['redirects', 'Redirects', '/redirects'], ['404', '404 errors', '/redirects/404']].map(([k, l, h]) => `<button type="button" data-route="${h}" class="px-4 py-2 font-body-sm text-body-sm font-semibold ${active === k ? 'bg-text-primary text-surface-clean' : BTN_LIGHT}">${l}</button>`).join('')}</div>`;
   let contentTypes = null;
   async function ensureTypes() {
     if (!contentTypes) contentTypes = (await api('/content-items/types')).data;
@@ -252,7 +256,7 @@
     view.innerHTML = header(def.label, def.sub || 'Everything here is shown on the public website.', filter + btn('+ Add ' + def.one, BTN_DARK).replace('<button', '<button id="add"')) + (def.tabs ? def.tabs() : '') +
       `<div class="${CARD} overflow-x-auto"><table class="w-full text-left font-body-sm text-body-sm"><thead class="bg-surface-container-low text-secondary font-label-md text-label-md uppercase"><tr>${def.cols.map((c) => `<th class="px-4 py-3">${c[1]}</th>`).join('')}<th class="px-4 py-3 text-right">Actions</th></tr></thead><tbody>
       ${data.length ? data.map((row) => `<tr class="border-t border-border-hairline hover:bg-surface-ivory">${def.cols.map(([k, , t]) => `<td class="px-4 py-3">${t === 'bool' ? (row[k] ? '<span class="text-primary font-semibold">Yes</span>' : '<span class="text-secondary">No</span>') : k === 'type' ? esc(contentTypes[row[k]] || row[k]) : esc(row[k])}</td>`).join('')}
-        <td class="px-4 py-3 text-right whitespace-nowrap"><a class="text-primary font-semibold hover:underline" href="#/${key}/${row.id}">Edit</a><button data-del="${row.id}" class="ml-4 text-error hover:underline">Delete</button></td></tr>`).join('') : `<tr><td colspan="9" class="px-4 py-10 text-center text-secondary">Nothing here yet.</td></tr>`}
+        <td class="px-4 py-3 text-right whitespace-nowrap"><button type="button" data-route="/${key}/${row.id}" class="text-primary font-semibold hover:underline">Edit</button><button data-del="${row.id}" class="ml-4 text-error hover:underline">Delete</button></td></tr>`).join('') : `<tr><td colspan="9" class="px-4 py-10 text-center text-secondary">Nothing here yet.</td></tr>`}
       </tbody></table></div>`;
     $('#add').onclick = () => goto(`/${key}/new`);
     const sel = $('#ci-type'); if (sel) sel.onchange = () => { sessionStorage.setItem('ci_type', sel.value); resourceList(key); };
@@ -271,7 +275,7 @@
     if (isNew && key === 'content-items' && sessionStorage.getItem('ci_type')) row.type = sessionStorage.getItem('ci_type');
     if (isNew && key === 'redirects' && sessionStorage.getItem('rd_from')) { row.from_path = sessionStorage.getItem('rd_from'); sessionStorage.removeItem('rd_from'); }
     if (!isNew) row = (await api(`/${key}/${id}`)).data;
-    view.innerHTML = header((isNew ? 'New ' : 'Edit ') + def.one, '', `<a href="#/${key}" class="px-5 py-2.5 ${BTN_LIGHT} font-body-sm text-body-sm font-semibold">Back</a>`) +
+    view.innerHTML = header((isNew ? 'New ' : 'Edit ') + def.one, '', `<button type="button" data-route="/${key}" class="px-5 py-2.5 ${BTN_LIGHT} font-body-sm text-body-sm font-semibold">Back</button>`) +
       `<form id="rf" class="${CARD} p-6 flex flex-col gap-5 max-w-3xl">${def.fields.map((f) => fieldHtml(f, row[f.k])).join('')}<div class="pt-2">${btn(isNew ? 'Create' : 'Save changes', BTN_DARK)}</div></form>`;
     const form = $('#rf'); wireUploads(form);
     form.onsubmit = async (e) => {
@@ -288,28 +292,28 @@
   async function dashboard() {
     loading();
     const d = await api('/dashboard'), c = d.counts;
-    const stat = (icon, label, val, href) => `<a href="${href}" class="${CARD} p-5 hover:border-text-primary transition-colors"><span class="material-symbols-outlined text-primary">${icon}</span><div class="font-display text-[34px] leading-none mt-3 text-text-primary">${val}</div><div class="font-body-sm text-body-sm text-secondary mt-1">${label}</div></a>`;
-    const stats = [stat('article', 'Published posts', c.posts_published, '#/posts'), stat('edit_note', 'Draft posts', c.posts_draft, '#/posts')];
-    if (can('posts.publish') || c.posts_pending) stats.push(stat('pending_actions', can('posts.publish') ? 'Awaiting review' : 'Submitted for review', c.posts_pending, '#/posts'));
-    if (c.inquiries_new != null) stats.push(stat('mail', 'New inquiries', c.inquiries_new, '#/inquiries'));
-    if (c.services != null) stats.push(stat('work', 'Active services', c.services, '#/services'));
+    const stat = (icon, label, val, route) => `<button type="button" data-route="${route}" class="${CARD} p-5 text-left hover:border-text-primary transition-colors"><span class="material-symbols-outlined text-primary">${icon}</span><div class="font-display text-[34px] leading-none mt-3 text-text-primary">${val}</div><div class="font-body-sm text-body-sm text-secondary mt-1">${label}</div></button>`;
+    const stats = [stat('article', 'Published posts', c.posts_published, '/posts'), stat('edit_note', 'Draft posts', c.posts_draft, '/posts')];
+    if (can('posts.publish') || c.posts_pending) stats.push(stat('pending_actions', can('posts.publish') ? 'Awaiting review' : 'Submitted for review', c.posts_pending, '/posts'));
+    if (c.inquiries_new != null) stats.push(stat('mail', 'New inquiries', c.inquiries_new, '/inquiries'));
+    if (c.services != null) stats.push(stat('work', 'Active services', c.services, '/services'));
 
     const panels = [];
     if ('site_score' in d) {
       const delta = d.site_score_delta;
       panels.push(`<div class="${CARD} p-6 flex flex-col items-center text-center"><span class="font-label-md text-label-md uppercase text-secondary mb-3">Site SEO health</span>${ring(d.site_score, 140)}
         <p class="font-body-sm text-body-sm text-secondary mt-3">${d.site_score == null ? 'No audit yet.' : (delta == null ? 'First audit' : (delta >= 0 ? '▲ +' : '▼ ') + delta + ' since last audit')}</p>
-        <a href="#/seo" class="mt-3 font-body-sm text-body-sm font-semibold text-primary hover:underline">Open full report →</a></div>`);
+        <button type="button" data-route="/seo" class="mt-3 font-body-sm text-body-sm font-semibold text-primary hover:underline">Open full report →</button></div>`);
     }
     panels.push(`<div class="${CARD} p-6 flex flex-col items-center text-center"><span class="font-label-md text-label-md uppercase text-secondary mb-3">Average blog SEO score</span>${ring(d.avg_post_score || null, 140)}
-      <a href="#/posts" class="mt-3 font-body-sm text-body-sm font-semibold text-primary hover:underline">Review posts →</a></div>`);
+      <button type="button" data-route="/posts" class="mt-3 font-body-sm text-body-sm font-semibold text-primary hover:underline">Review posts →</button></div>`);
     if ('top_issues' in d) {
       panels.push(`<div class="${CARD} p-6"><span class="font-label-md text-label-md uppercase text-secondary">Top things to fix</span>
         <ul class="mt-2">${d.top_issues.length ? d.top_issues.map((x) => checkRow(x, true)).join('') : '<li class="py-6 text-secondary font-body-sm text-body-sm">Run an audit on the SEO health page.</li>'}</ul></div>`);
     }
 
     const lists = [`<div class="${CARD} p-6"><span class="font-label-md text-label-md uppercase text-secondary">Weakest posts</span><ul class="mt-3 divide-y divide-border-hairline">
-          ${d.weakest_posts.map((p) => `<li class="py-2.5 flex items-center justify-between gap-3"><a class="font-body-sm text-body-sm text-text-primary hover:text-primary truncate" href="#/posts/${p.id}">${esc(p.title)}</a>${pill(p.seo_score)}</li>`).join('') || '<li class="py-4 text-secondary font-body-sm text-body-sm">No posts yet.</li>'}</ul></div>`];
+          ${d.weakest_posts.map((p) => `<li class="py-2.5 flex items-center justify-between gap-3"><button type="button" data-route="/posts/${p.id}" class="font-body-sm text-body-sm text-text-primary hover:text-primary truncate">${esc(p.title)}</button>${pill(p.seo_score)}</li>`).join('') || '<li class="py-4 text-secondary font-body-sm text-body-sm">No posts yet.</li>'}</ul></div>`];
     if (d.latest_inquiries) {
       lists.push(`<div class="${CARD} p-6"><span class="font-label-md text-label-md uppercase text-secondary">Latest inquiries</span><ul class="mt-3 divide-y divide-border-hairline">
           ${d.latest_inquiries.map((i) => `<li class="py-2.5"><div class="flex justify-between gap-3"><span class="font-body-sm text-body-sm font-semibold text-text-primary truncate">${esc(i.email)}</span><span class="font-body-sm text-body-sm text-secondary shrink-0">${fmtDate(i.created_at)}</span></div><span class="font-body-sm text-body-sm text-secondary">${esc(i.website)}${i.package ? ' · ' + esc(i.package) : ''}</span></li>`).join('') || '<li class="py-4 text-secondary font-body-sm text-body-sm">No inquiries yet.</li>'}</ul></div>`);
@@ -356,7 +360,7 @@
       (seeAll ? btn('Re-scan all', BTN_LIGHT).replace('<button', '<button id="rescan"') : '') + btn('+ New post', BTN_DARK).replace('<button', '<button id="add"')) +
       `<div class="flex flex-wrap gap-3 mb-4"><input id="q" value="${esc(term)}" placeholder="Search title…" class="${INPUT} !w-64"><select id="st" class="${INPUT} !w-auto"><option value="">All statuses</option><option value="published" ${status === 'published' ? 'selected' : ''}>Published</option><option value="pending" ${status === 'pending' ? 'selected' : ''}>Pending review</option><option value="draft" ${status === 'draft' ? 'selected' : ''}>Draft</option></select></div>
       <div class="${CARD} overflow-x-auto"><table class="w-full text-left font-body-sm text-body-sm"><thead class="bg-surface-container-low text-secondary font-label-md text-label-md uppercase"><tr><th class="px-4 py-3">Title</th>${seeAll ? '<th class="px-4 py-3">Author</th>' : ''}<th class="px-4 py-3">Status</th><th class="px-4 py-3">SEO score</th><th class="px-4 py-3">Published</th><th class="px-4 py-3 text-right">Actions</th></tr></thead><tbody>
-      ${res.data.length ? res.data.map((p) => `<tr class="border-t border-border-hairline hover:bg-surface-ivory"><td class="px-4 py-3"><a href="#/posts/${p.id}" class="font-semibold text-text-primary hover:text-primary">${esc(p.title)}</a><div class="text-secondary">/insights/${esc(p.slug)}</div></td>${seeAll ? `<td class="px-4 py-3">${esc(p.author ? p.author.name : '—')}</td>` : ''}<td class="px-4 py-3"><span class="px-2 py-0.5 ${STATUS_CLS[p.status] || STATUS_CLS.draft} font-label-md text-label-md uppercase">${STATUS_LABEL[p.status] || p.status}</span></td><td class="px-4 py-3">${pill(p.seo_score)}</td><td class="px-4 py-3">${fmtDate(p.published_at)}</td><td class="px-4 py-3 text-right whitespace-nowrap"><a class="text-primary font-semibold hover:underline" href="#/posts/${p.id}">${p.status === 'published' && !seeAll ? 'View' : 'Edit'}</a>${can('posts.publish') || p.status !== 'published' ? `<button data-del="${p.id}" class="ml-4 text-error hover:underline">Delete</button>` : ''}</td></tr>`).join('') : `<tr><td colspan="${cols}" class="px-4 py-10 text-center text-secondary">No posts found.</td></tr>`}
+      ${res.data.length ? res.data.map((p) => `<tr class="border-t border-border-hairline hover:bg-surface-ivory"><td class="px-4 py-3"><button type="button" data-route="/posts/${p.id}" class="font-semibold text-text-primary hover:text-primary">${esc(p.title)}</button><div class="text-secondary">/insights/${esc(p.slug)}</div></td>${seeAll ? `<td class="px-4 py-3">${esc(p.author ? p.author.name : '—')}</td>` : ''}<td class="px-4 py-3"><span class="px-2 py-0.5 ${STATUS_CLS[p.status] || STATUS_CLS.draft} font-label-md text-label-md uppercase">${STATUS_LABEL[p.status] || p.status}</span></td><td class="px-4 py-3">${pill(p.seo_score)}</td><td class="px-4 py-3">${fmtDate(p.published_at)}</td><td class="px-4 py-3 text-right whitespace-nowrap"><button type="button" data-route="/posts/${p.id}" class="text-primary font-semibold hover:underline">${p.status === 'published' && !seeAll ? 'View' : 'Edit'}</button>${can('posts.publish') || p.status !== 'published' ? `<button data-del="${p.id}" class="ml-4 text-error hover:underline">Delete</button>` : ''}</td></tr>`).join('') : `<tr><td colspan="${cols}" class="px-4 py-10 text-center text-secondary">No posts found.</td></tr>`}
       </tbody></table></div>
       <div class="flex items-center justify-between mt-4 font-body-sm text-body-sm text-secondary"><span>${res.total} post(s)</span><div class="flex gap-2">${btn('Prev', BTN_LIGHT).replace('<button', `<button id="prev" ${res.current_page <= 1 ? 'disabled' : ''}`)}${btn('Next', BTN_LIGHT).replace('<button', `<button id="next" ${res.current_page >= res.last_page ? 'disabled' : ''}`)}</div></div>`;
     $('#add').onclick = () => goto('/posts/new');
@@ -431,7 +435,7 @@
     const pubVal = p.published_at ? new Date(p.published_at).toISOString().slice(0, 16) : '';
     const statusOpts = canPub ? [['draft', 'Draft'], ['pending', 'Pending review'], ['published', 'Published']]
       : (p.status === 'published' ? [['published', 'Published']] : [['draft', 'Draft'], ['pending', 'Submit for review']]);
-    view.innerHTML = header(isNew ? 'New post' : 'Edit post', '', `<a href="#/posts" class="px-5 py-2.5 ${BTN_LIGHT} font-body-sm text-body-sm font-semibold">Back</a>`) +
+    view.innerHTML = header(isNew ? 'New post' : 'Edit post', '', `<button type="button" data-route="/posts" class="px-5 py-2.5 ${BTN_LIGHT} font-body-sm text-body-sm font-semibold">Back</button>`) +
       (locked ? `<div class="mb-5 p-4 bg-accent-emerald-soft text-accent-emerald-deep font-body-sm text-body-sm border border-primary-container/30">This post is live. Only an editor can change a published post.</div>` : '') +
       `<form id="pf" class="grid xl:grid-cols-3 gap-6 items-start">
         <div class="xl:col-span-2 flex flex-col gap-5 min-w-0">
@@ -541,21 +545,58 @@
     loading();
     const { data } = await api('/pages');
     const len = (s, a, b) => { const n = (s || '').length; return `<span style="color:${n >= a && n <= b ? '#10b981' : n ? '#d97706' : '#ba1a1a'}" class="font-semibold">${n}</span>`; };
+    const legalPages = [
+      { slug: 'about', title: 'About' },
+      { slug: 'privacy-policy', title: 'Privacy Policy' },
+      { slug: 'terms-and-conditions', title: 'Terms & Conditions' },
+    ];
+    const existingSlugs = new Set(data.map((p) => p.slug));
+    const rows = [
+      ...data,
+      ...legalPages.filter((p) => !existingSlugs.has(p.slug)).map((p) => ({ ...p, missing: true })),
+    ];
     view.innerHTML = header('Pages SEO', 'Meta title and description for each public page.') +
       `<div class="${CARD} overflow-x-auto"><table class="w-full text-left font-body-sm text-body-sm"><thead class="bg-surface-container-low text-secondary font-label-md text-label-md uppercase"><tr><th class="px-4 py-3">Page</th><th class="px-4 py-3">Title length</th><th class="px-4 py-3">Description length</th><th class="px-4 py-3">Indexed</th><th class="px-4 py-3 text-right">Actions</th></tr></thead><tbody>
-      ${data.map((p) => `<tr class="border-t border-border-hairline"><td class="px-4 py-3"><strong>${esc(p.title)}</strong><div class="text-secondary">${p.slug === 'home' ? '/' : '/' + esc(p.slug)}</div></td><td class="px-4 py-3">${len(p.meta_title, 30, 60)} / 60</td><td class="px-4 py-3">${len(p.meta_description, 120, 160)} / 160</td><td class="px-4 py-3">${p.noindex ? '<span class="text-error font-semibold">noindex</span>' : 'Yes'}</td><td class="px-4 py-3 text-right"><a class="text-primary font-semibold hover:underline" href="#/pages/${p.id}">Edit</a></td></tr>`).join('')}
+      ${rows.map((p) => `<tr class="border-t border-border-hairline"><td class="px-4 py-3"><strong>${esc(p.title)}</strong><div class="text-secondary">${p.slug === 'home' ? '/' : '/' + esc(p.slug)}</div></td><td class="px-4 py-3">${len(p.meta_title, 30, 60)} / 60</td><td class="px-4 py-3">${len(p.meta_description, 120, 160)} / 160</td><td class="px-4 py-3">${p.noindex ? '<span class="text-error font-semibold">noindex</span>' : 'Yes'}</td><td class="px-4 py-3 text-right"><button type="button" data-page-route="${p.missing ? '/pages/new/' + esc(p.slug) : '/pages/' + p.id}" class="text-primary font-semibold hover:underline">${p.missing ? 'Create content' : 'Edit'}</button></td></tr>`).join('')}
       </tbody></table></div>`;
+    $$('[data-page-route]').forEach((b) => (b.onclick = () => goto(b.dataset.pageRoute)));
   }
   async function pageForm(id) {
     loading();
-    const p = (await api('/pages/' + id)).data;
-    const fields = [{ k: 'title', l: 'Page name', t: 'text', req: 1 }, { k: 'meta_title', l: 'SEO title (30–60 characters)', t: 'text' }, { k: 'meta_description', l: 'Meta description (120–160 characters)', t: 'textarea' }, { k: 'canonical_url', l: 'Canonical URL (optional)', t: 'text', hint: 'Leave empty to use the normal page address.' }, { k: 'og_image', l: 'Social share image (optional)', t: 'image', hint: 'Overrides the default share image for this page.' }, { k: 'noindex', l: 'Hide from search engines (noindex)', t: 'bool' }];
-    view.innerHTML = header('Edit page SEO: ' + esc(p.title), '', `<a href="#/pages" class="px-5 py-2.5 ${BTN_LIGHT} font-body-sm text-body-sm font-semibold">Back</a>`) +
+    const isNew = id.startsWith('new/');
+    const slug = isNew ? id.slice(4) : null;
+    const p = isNew
+      ? { slug, title: slug === 'about' ? 'About' : (slug === 'privacy-policy' ? 'Privacy Policy' : 'Terms & Conditions'), content: '' }
+      : (await api('/pages/' + id)).data;
+    const editable = ['about', 'privacy-policy', 'terms-and-conditions'].includes(p.slug);
+    const fields = [{ k: 'title', l: 'Page name', t: 'text', req: 1 }];
+    if (editable) fields.push({ k: 'content', l: 'Page content', t: 'textarea', rows: 18, hint: 'Use the rich editor to add headings, lists and links.' });
+    fields.push({ k: 'meta_title', l: 'SEO title (30–60 characters)', t: 'text' }, { k: 'meta_description', l: 'Meta description (120–160 characters)', t: 'textarea' }, { k: 'canonical_url', l: 'Canonical URL (optional)', t: 'text', hint: 'Leave empty to use the normal page address.' }, { k: 'og_image', l: 'Social share image (optional)', t: 'image', hint: 'Overrides the default share image for this page.' }, { k: 'noindex', l: 'Hide from search engines (noindex)', t: 'bool' });
+    view.innerHTML = header((isNew ? 'Create content: ' : 'Edit page: ') + esc(p.title), '', `<button type="button" id="page-back" class="px-5 py-2.5 ${BTN_LIGHT} font-body-sm text-body-sm font-semibold">Back</button>`) +
       `<form id="rf" class="${CARD} p-6 flex flex-col gap-5 max-w-3xl">${fields.map((f) => fieldHtml(f, p[f.k])).join('')}<div class="pt-2">${btn('Save changes', BTN_DARK)}</div></form>`;
     const form = $('#rf'); wireUploads(form);
+    $('#page-back').onclick = () => goto('/pages');
+    let ck = null;
+    if (editable) {
+      loadCKEditor().then((Editor) => Editor.create(form.elements.content, CK_CONFIG())).then((editor) => {
+        if (!form.isConnected) { editor.destroy(); return; }
+        ck = editor;
+        editor.model.document.on('change:data', () => {
+          editor.updateSourceElement();
+          form.elements.content.dispatchEvent(new Event('input', { bubbles: true }));
+        });
+      }).catch((e) => { toast('Rich editor unavailable, using the HTML editor. ' + e.message, 'err'); });
+    }
     form.onsubmit = async (e) => {
       e.preventDefault();
-      try { await api('/pages/' + id, { method: 'PUT', body: collect(form, fields) }); toast('Saved'); goto('/pages'); } catch (err) { showErrors(form, err.errors); toast(err.message, 'err'); }
+      if (ck) ck.updateSourceElement();
+      try {
+        const body = collect(form, fields);
+        if (isNew) body.slug = slug;
+        await api(isNew ? '/pages' : '/pages/' + id, { method: isNew ? 'POST' : 'PUT', body });
+        toast(isNew ? 'Page content created' : 'Saved');
+        goto('/pages');
+      } catch (err) { showErrors(form, err.errors); toast(err.message, 'err'); }
     };
   }
 
@@ -584,7 +625,7 @@
     const { data } = await api('/settings');
     const g = data.find((x) => x.key === groupKey) || data[0];
     view.innerHTML = header('Site settings', 'Every text, image and SEO default used across the public website.') +
-      `<div class="flex flex-wrap gap-2 mb-5">${data.map((x) => `<a href="#/settings/${x.key}" class="px-4 py-2 font-body-sm text-body-sm font-semibold ${x.key === g.key ? 'bg-text-primary text-surface-clean' : BTN_LIGHT}">${esc(x.label)}</a>`).join('')}</div>
+      `<div class="flex flex-wrap gap-2 mb-5">${data.map((x) => `<button type="button" data-route="/settings/${x.key}" class="px-4 py-2 font-body-sm text-body-sm font-semibold ${x.key === g.key ? 'bg-text-primary text-surface-clean' : BTN_LIGHT}">${esc(x.label)}</button>`).join('')}</div>
       <form id="sf" class="${CARD} p-6 flex flex-col gap-5 max-w-3xl">${g.fields.map((f) => fieldHtml({ k: f.key, l: f.label, t: f.type, hint: f.hint }, f.value)).join('')}<div class="pt-2">${btn('Save ' + esc(g.label), BTN_DARK)}</div></form>`;
     const form = $('#sf'); wireUploads(form);
     form.onsubmit = async (e) => {
@@ -624,7 +665,7 @@
     view.innerHTML = header('Users & roles', 'Add as many people as you need. Each person gets a role that decides what they can do in this admin panel.', btn('+ Add user', BTN_DARK).replace('<button', '<button id="add"')) +
       `<div class="flex flex-wrap gap-3 mb-4"><input id="q" value="${esc(term)}" placeholder="Search name or email…" class="${INPUT} !w-64"><select id="rf" class="${INPUT} !w-auto"><option value="">All roles</option>${rl.data.map((r) => `<option value="${r.key}" ${role === r.key ? 'selected' : ''}>${esc(r.label)}</option>`).join('')}</select></div>
       <div class="${CARD} overflow-x-auto mb-8"><table class="w-full text-left font-body-sm text-body-sm"><thead class="bg-surface-container-low text-secondary font-label-md text-label-md uppercase"><tr><th class="px-4 py-3">User</th><th class="px-4 py-3">Role</th><th class="px-4 py-3">Status</th><th class="px-4 py-3">Last sign-in</th><th class="px-4 py-3">Posts</th><th class="px-4 py-3 text-right">Actions</th></tr></thead><tbody>
-      ${res.data.length ? res.data.map((u) => `<tr class="border-t border-border-hairline hover:bg-surface-ivory"><td class="px-4 py-3"><strong class="text-text-primary">${esc(u.name)}</strong>${u.id === user.id ? ' <span class="text-secondary">(you)</span>' : ''}<div class="text-secondary">${esc(u.email)}</div></td><td class="px-4 py-3"><span class="px-2 py-0.5 bg-accent-emerald-soft text-accent-emerald-deep font-label-md text-label-md uppercase">${esc(roles[u.role] ? roles[u.role].label : u.role)}</span></td><td class="px-4 py-3">${u.is_active ? '<span class="text-primary font-semibold">Active</span>' : '<span class="text-error font-semibold">Disabled</span>'}</td><td class="px-4 py-3">${u.last_login_at ? fmtDate(u.last_login_at) : 'Never'}</td><td class="px-4 py-3">${u.posts_count}</td><td class="px-4 py-3 text-right whitespace-nowrap"><a class="text-primary font-semibold hover:underline" href="#/users/${u.id}">Edit</a>${u.id === user.id ? '' : `<button data-del="${u.id}" data-name="${esc(u.name)}" class="ml-4 text-error hover:underline">Delete</button>`}</td></tr>`).join('') : '<tr><td colspan="6" class="px-4 py-10 text-center text-secondary">No users found.</td></tr>'}
+      ${res.data.length ? res.data.map((u) => `<tr class="border-t border-border-hairline hover:bg-surface-ivory"><td class="px-4 py-3"><strong class="text-text-primary">${esc(u.name)}</strong>${u.id === user.id ? ' <span class="text-secondary">(you)</span>' : ''}<div class="text-secondary">${esc(u.email)}</div></td><td class="px-4 py-3"><span class="px-2 py-0.5 bg-accent-emerald-soft text-accent-emerald-deep font-label-md text-label-md uppercase">${esc(roles[u.role] ? roles[u.role].label : u.role)}</span></td><td class="px-4 py-3">${u.is_active ? '<span class="text-primary font-semibold">Active</span>' : '<span class="text-error font-semibold">Disabled</span>'}</td><td class="px-4 py-3">${u.last_login_at ? fmtDate(u.last_login_at) : 'Never'}</td><td class="px-4 py-3">${u.posts_count}</td><td class="px-4 py-3 text-right whitespace-nowrap"><button type="button" data-route="/users/${u.id}" class="text-primary font-semibold hover:underline">Edit</button>${u.id === user.id ? '' : `<button data-del="${u.id}" data-name="${esc(u.name)}" class="ml-4 text-error hover:underline">Delete</button>`}</td></tr>`).join('') : '<tr><td colspan="6" class="px-4 py-10 text-center text-secondary">No users found.</td></tr>'}
       </tbody></table></div>
       <div class="flex items-center justify-between mb-8 font-body-sm text-body-sm text-secondary"><span>${res.total} user(s)</span><div class="flex gap-2">${btn('Prev', BTN_LIGHT).replace('<button', `<button id="prev" ${res.current_page <= 1 ? 'disabled' : ''}`)}${btn('Next', BTN_LIGHT).replace('<button', `<button id="next" ${res.current_page >= res.last_page ? 'disabled' : ''}`)}</div></div>
       <h2 class="font-headline-sm text-headline-sm text-text-primary mb-3">What each role can do</h2>
@@ -650,7 +691,7 @@
       { k: 'name', l: 'Full name', t: 'text', req: 1 }, { k: 'email', l: 'Email (used to sign in)', t: 'text', req: 1 },
       { k: 'role', l: 'Role', t: 'select', options: roleOpts, req: 1 },
     ];
-    view.innerHTML = header(isNew ? 'New user' : 'Edit user', '', `<a href="#/users" class="px-5 py-2.5 ${BTN_LIGHT} font-body-sm text-body-sm font-semibold">Back</a>`) +
+    view.innerHTML = header(isNew ? 'New user' : 'Edit user', '', `<button type="button" data-route="/users" class="px-5 py-2.5 ${BTN_LIGHT} font-body-sm text-body-sm font-semibold">Back</button>`) +
       `<form id="uf" class="${CARD} p-6 flex flex-col gap-5 max-w-2xl">${fields.map((f) => fieldHtml(f, u[f.k])).join('')}
         <p id="role-desc" class="font-body-sm text-body-sm text-secondary -mt-3"></p>
         <div data-f="password"><label class="block font-label-md text-label-md uppercase text-secondary mb-1">Password${isNew ? ' *' : ''}</label>
@@ -700,6 +741,7 @@
     [/^\/redirects\/404$/, () => ['redirects', notFoundList]],
     [/^\/(services|packages|faqs|content-items|redirects)\/(new|\d+)$/, (m) => [m[1], () => resourceForm(m[1], m[2])]],
     [/^\/pages$/, () => ['pages', pagesList]],
+    [/^\/pages\/new\/(about|privacy-policy|terms-and-conditions)$/, (m) => ['pages', () => pageForm('new/' + m[1])]],
     [/^\/pages\/(\d+)$/, (m) => ['pages', () => pageForm(m[1])]],
     [/^\/inquiries$/, () => ['inquiries', inquiries]],
     [/^\/users$/, () => ['users', usersList]],

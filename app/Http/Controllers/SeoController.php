@@ -22,7 +22,14 @@ class SeoController extends Controller
         $latestPost = $posts->max('updated_at');
 
         $urls = [];
-        foreach (['home' => url('/'), 'services' => route('services'), 'insights' => route('insights')] as $slug => $loc) {
+        foreach ([
+            'home' => url('/'),
+            'about' => route('about'),
+            'services' => route('services'),
+            'insights' => route('insights'),
+            'privacy-policy' => route('privacy'),
+            'terms-and-conditions' => route('terms'),
+        ] as $slug => $loc) {
             if (in_array($slug, $noindex, true)) {
                 continue;
             }
@@ -31,7 +38,7 @@ class SeoController extends Controller
             if ($latestPost && in_array($slug, ['home', 'insights'], true) && (! $lastmod || $latestPost->gt($lastmod))) {
                 $lastmod = $latestPost;
             }
-            $urls[] = ['loc' => $loc, 'lastmod' => $lastmod, 'priority' => $slug === 'home' ? '1.0' : '0.8', 'image' => null];
+            $urls[] = ['loc' => $loc, 'lastmod' => $lastmod, 'priority' => $slug === 'home' ? '1.0' : (in_array($slug, ['privacy-policy', 'terms-and-conditions'], true) ? '0.6' : '0.8'), 'image' => null];
         }
         foreach ($posts as $post) {
             $image = $withImages ? $post->cover_image : null;
