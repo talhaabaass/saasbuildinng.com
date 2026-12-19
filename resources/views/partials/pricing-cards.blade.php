@@ -1,0 +1,34 @@
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-desktop items-stretch">
+    @foreach ($packages as $pkg)
+        <div data-aos="fade-up" data-aos-delay="{{ $loop->index * 90 }}" class="card-motion flex flex-col justify-between p-space-xl bg-surface-clean {{ $pkg->is_featured ? 'border-2 border-text-primary shadow-sm relative' : 'border border-border-subtle' }} rounded-none">
+            @if ($pkg->is_featured && $pkg->badge)
+                <div class="absolute -top-3.5 right-6 bg-accent-emerald-deep text-surface-clean px-3 py-0.5 font-label-md text-label-md uppercase tracking-wider font-bold">{{ $pkg->badge }}</div>
+            @endif
+            <div>
+                <div class="flex items-center justify-between mb-2">
+                    <h3 class="font-headline-sm text-headline-sm font-semibold text-text-primary">{{ $pkg->name }}</h3>
+                    @if ($pkg->tag)
+                        <span class="px-2 py-0.5 bg-surface-container text-text-primary font-label-md text-label-md">{{ $pkg->tag }}</span>
+                    @endif
+                </div>
+                <div class="flex items-baseline gap-1 mb-space-md">
+                    <span class="font-headline-lg text-headline-lg font-bold text-text-primary">{{ $pkg->price }}</span>
+                    <span class="font-body-sm text-body-sm text-text-muted">{{ $pkg->period }}</span>
+                </div>
+                <p class="font-body-sm text-body-sm text-text-muted leading-relaxed mb-space-lg pb-space-md border-b border-border-hairline">{{ $pkg->description }}</p>
+                <ul class="flex flex-col gap-3 font-body-sm text-body-sm text-text-primary mb-space-xl">
+                    @foreach ($pkg->features ?? [] as $feature)
+                        <li class="flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+                            <span>{{ $feature }}</span>
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+            <a href="{{ route('services', ['package' => $pkg->name]) }}#contact"
+               class="w-full py-3 px-6 text-center font-body-md text-body-sm font-semibold transition-colors {{ $pkg->is_featured ? 'bg-text-primary text-surface-clean hover:bg-on-surface-variant' : 'border border-border-subtle bg-surface hover:bg-surface-container text-text-primary' }}">
+                {{ $pkg->cta_label }}
+            </a>
+        </div>
+    @endforeach
+</div>

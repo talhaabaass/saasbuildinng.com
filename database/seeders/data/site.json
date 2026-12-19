@@ -1,0 +1,497 @@
+{
+ "services": [
+  {
+   "slug": "guest-posting",
+   "title": "Guest Posting",
+   "short_title": "Guest posting",
+   "icon": "edit_note",
+   "excerpt": "Original articles written for your niche and placed on relevant sites. You receive the live URL, publisher, and anchor used.",
+   "badge": "Original Editorial",
+   "description": "Topical thought leadership and original editorial contributions published directly on genuine third-party blogs and digital trade journals.",
+   "deliverable": "Live URL with target anchor placed natively inside body copy, complete with Google Cache verification and permanent do-follow confirmation.",
+   "execute_heading": "How We Execute",
+   "execute_text": "Our in-house writers research and author 1,000–2,000 word editorial assets specifically tailored to the target publication's submission requirements. Links are never forced into unrelated sidebars; they exist as organic citations, source references, or supporting case data that naturally support the article premise.",
+   "highlights": [
+    {
+     "title": "100% Original Writing",
+     "text": "Written by native English topic specialists; zero AI gibberish."
+    },
+    {
+     "title": "Pre-Vetted Publisher Match",
+     "text": "Aligned directly to your niche cluster and target demographic."
+    },
+    {
+     "title": "Permanent In-Content Anchor",
+     "text": "Pre-agreed natural anchors integrated within the first 60% of content."
+    },
+    {
+     "title": "Editorial Control Assurance",
+     "text": "Published under verified author bios or vetted staff editorial columns."
+    }
+   ],
+   "metrics": "Tier Metrics: DR 35–80+ | Monthly Traffic: 1.5k–100k+",
+   "cta_label": "Book guest post allocation",
+   "sort_order": 1
+  },
+  {
+   "slug": "niche-edits",
+   "title": "Niche Edits & Curated Insertions",
+   "short_title": "Niche edits",
+   "icon": "link",
+   "excerpt": "Contextual links added to existing, indexed articles where the mention is a natural fit — not a footer or sidebar widget.",
+   "badge": "Aged Page Equity",
+   "description": "Contextual link integrations inserted into existing, aged articles that are already indexed and generating steady monthly search traffic.",
+   "deliverable": "Specific paragraph context URL, before/after screenshot proof, and 12-month link monitoring dashboard link.",
+   "execute_heading": "The Speed & Equity Advantage",
+   "execute_text": "Rather than waiting months for Google to discover, index, and allocate authority to a newly published post, niche edits leverage established URL equity. We collaborate with site webmasters to update valuable ranking guides with your brand as an essential resource, example, or tool recommendation.",
+   "highlights": [
+    {
+     "title": "Mature Index Status",
+     "text": "Articles are typically 1 to 4 years old with verified historical rank."
+    },
+    {
+     "title": "Existing Keyword Rankings",
+     "text": "Target URLs rank on Page 1–3 for topically relevant search terms."
+    },
+    {
+     "title": "Natural Editorial Expansion",
+     "text": "We draft 1–2 supporting sentences so insertion reads seamlessly."
+    },
+    {
+     "title": "Accelerated Impact",
+     "text": "Average Google recrawl and authority pass-through within 7–14 days."
+    }
+   ],
+   "metrics": "Average Turnaround: 5–10 Business Days",
+   "cta_label": "Request niche edit inventory",
+   "sort_order": 2
+  },
+  {
+   "slug": "digital-pr",
+   "title": "Digital PR & Media Citations",
+   "short_title": "Digital PR mentions",
+   "icon": "campaign",
+   "excerpt": "Coverage on publication-style sites when the story is real. We will not invent news to force a link.",
+   "badge": "Tier 1 Press",
+   "description": "Journalist outreach, founder quotes, and original data-backed industry study placements across high-echelon national and industry press.",
+   "deliverable": "Syndicated or Tier-1 media links, author citations, and raw pitch-to-coverage conversion audits.",
+   "execute_heading": "Unmatched Brand Authority",
+   "execute_text": "When basic domain metrics aren't enough, Digital PR secures real editorial mindshare. We monitor reactive press queries (Connectively, Featured, PressPlugs) and package proprietary data studies that journalists actively link to as authoritative primary sources.",
+   "highlights": [
+    {
+     "title": "Reactive Media Responding",
+     "text": "Fast commentary turnarounds submitted within 3 hours of request."
+    },
+    {
+     "title": "Proactive Data Campaigns",
+     "text": "Statistical surveys and reports designed to attract natural link hubs."
+    },
+    {
+     "title": "DR 70+ Domain Focus",
+     "text": "Targets include Forbes, TechCrunch, Business Insider, and sector trades."
+    },
+    {
+     "title": "Executive Profile Building",
+     "text": "Positions your founders and executives as recurring industry experts."
+    }
+   ],
+   "metrics": "Placements on Tier 1 & Tier 2 Media Publications",
+   "cta_label": "Discuss PR campaigns",
+   "sort_order": 3
+  },
+  {
+   "slug": "saas-b2b",
+   "title": "SaaS & B2B Product Link Building",
+   "short_title": "SaaS link building",
+   "icon": "cloud",
+   "excerpt": "High domain rating placements contextual to product workflows and B2B buyer journeys.",
+   "badge": "B2B Conversion Focus",
+   "description": "Laser-targeted authority acquisition designed specifically for software products, enterprise solutions, and recurring-revenue platforms.",
+   "deliverable": "High-intent deep link distribution mapping (features, comparison tables, glossary pages, and calculator tools).",
+   "execute_heading": "Bottom-of-Funnel Intent",
+   "execute_text": "Generic links pointing to homepages rarely move the needle on product signups. We develop outreach angles that earn contextual links to high-intent product comparison guides (“X vs Y”), alternative lists, API docs, and solution landing pages where software buyers evaluate choices.",
+   "highlights": [
+    {
+     "title": "Tech & Developer Portals",
+     "text": "Targeting active engineering blogs, CTO platforms, and SaaS circles."
+    },
+    {
+     "title": "Non-Cannibalizing Anchors",
+     "text": "Natural brand + descriptive partial-match ratios to stay algorithmically bulletproof."
+    },
+    {
+     "title": "Integration & Tool Ecosystems",
+     "text": "Pitching tech partners and complementary software directories."
+    },
+    {
+     "title": "Direct Trial & Demo Impact",
+     "text": "Structured to channel qualified organic visitors directly into activation funnels."
+    }
+   ],
+   "metrics": "Dedicated SaaS Outreach Workflows",
+   "cta_label": "View SaaS roadmaps",
+   "sort_order": 4
+  },
+  {
+   "slug": "local-seo-links",
+   "title": "Local SEO links",
+   "short_title": "Local SEO links",
+   "icon": "map",
+   "excerpt": "Placements that support a city or regional market when you actually serve that area.",
+   "sort_order": 5
+  },
+  {
+   "slug": "brand-citations",
+   "title": "Brand citations",
+   "short_title": "Brand citations",
+   "icon": "verified",
+   "excerpt": "A focused set of relevant profiles and mentions where they help the campaign — not hundreds of low-value social URLs.",
+   "sort_order": 6
+  },
+  {
+   "slug": "competitor-intercept",
+   "title": "Competitor Link Intercepts",
+   "short_title": "Competitor gap analysis",
+   "icon": "query_stats",
+   "excerpt": "A clear view of where competitors are earning links, and which of those opportunities we can pursue next.",
+   "badge": "Reverse Engineering",
+   "description": "Systematically auditing your top market competitors to locate and capture their most powerful publisher relationships and placement opportunities.",
+   "deliverable": "Competitor Link Gap Matrix with prioritized target domains, estimated placement costs, and reach-out readiness.",
+   "execute_heading": "The Competitor Playbook",
+   "execute_text": "Why guess what the Google algorithm favors in your niche when your top-ranking rivals have already tested the waters? We scrape and isolate the top 5% highest-authority backlinks driving their rankings, approach the same editors, and offer richer, more up-to-date replacement or co-citation assets.",
+   "highlights": [
+    {
+     "title": "Link Intersection Analysis",
+     "text": "Uncovering domains linking to multiple rivals, but not yet to you."
+    },
+    {
+     "title": "Broken Competitor Replacements",
+     "text": "Reclaiming editorial links lost by rivals due to 404s or outdated content."
+    },
+    {
+     "title": "Resource Page Injections",
+     "text": "Securing listings alongside competitors on curated industry resource hubs."
+    },
+    {
+     "title": "Defensive Parity",
+     "text": "Neutralizes competitor advantages on crucial core commercial keywords."
+    }
+   ],
+   "metrics": "Included free in all 6-month & 12-month retainers",
+   "cta_label": "Run competitor audit",
+   "sort_order": 7
+  },
+  {
+   "slug": "white-label",
+   "title": "White Label Agency Fulfillment",
+   "short_title": "White Label Agency Fulfillment",
+   "icon": "groups",
+   "excerpt": "Hands-off, confidential outreach fulfillment engineered for digital marketing agencies, SEO consultants, and enterprise brands.",
+   "badge": "Agency Operations",
+   "description": "Hands-off, confidential outreach fulfillment engineered for digital marketing agencies, SEO consultants, and enterprise brands.",
+   "deliverable": "Unbranded, client-ready Google Sheets, CSV exports, or custom-branded PDF monthly reports with NDA protection.",
+   "execute_heading": "Scale Your Link Building Margins",
+   "execute_text": "Building an internal outreach team requires costly software subscriptions, copywriter payroll, and constant publisher relationship management. Our white-label department functions as your silent back-office engine, delivering pristine placements at agency volume rates with predictable turnaround cycles.",
+   "highlights": [
+    {
+     "title": "100% Unbranded Assets",
+     "text": "Never any Backylinks branding on reports, communications, or author signatures."
+    },
+    {
+     "title": "Dedicated Account Partner",
+     "text": "Direct Slack/Teams channel with a senior UK-based outreach strategist."
+    },
+    {
+     "title": "Volume Margin Tiers",
+     "text": "Substantial wholesale cost reductions for commitments over 10+ links/mo."
+    },
+    {
+     "title": "Strict Client Non-Solicitation",
+     "text": "Legally binding NDAs protect your end-client relationships completely."
+    }
+   ],
+   "metrics": "Scalable capacity: Up to 150+ placements per month",
+   "cta_label": "Inquire about partner rates",
+   "sort_order": 8
+  }
+ ],
+ "packages": [
+  {
+   "name": "Starter",
+   "price": "£399",
+   "period": "/ month",
+   "description": "A focused first campaign for a smaller site that needs relevant coverage, not a pile of cheap links.",
+   "features": [
+    "4 guest posts on niche-relevant sites",
+    "Original article for each placement",
+    "Publishers with real readers",
+    "Live URLs in a written report",
+    "Content, outreach and publisher fees included"
+   ],
+   "is_featured": false,
+   "badge": null,
+   "cta_label": "Get started",
+   "sort_order": 1,
+   "tag": "Entry Tier"
+  },
+  {
+   "name": "Growth",
+   "price": "£799",
+   "period": "/ month",
+   "description": "The retainer most B2B and SaaS teams start with — guest posts and niche edits in one monthly campaign.",
+   "features": [
+    "8 placements (guest posts and niche edits)",
+    "Topic-matched, mid-authority sites",
+    "Monthly competitor gap note",
+    "Content, outreach and publisher fees included",
+    "Monthly live-URL report"
+   ],
+   "is_featured": true,
+   "badge": "Most used",
+   "cta_label": "Get started",
+   "sort_order": 2,
+   "tag": "High Velocity"
+  },
+  {
+   "name": "Authority",
+   "price": "£1,490",
+   "period": "/ month",
+   "description": "Higher volume and stronger publishers where the niche allows, with a kick-off call and written campaign plan.",
+   "features": [
+    "12 placements per month",
+    "Priority outreach to stronger publishers",
+    "Digital PR mentions where they fit",
+    "Kick-off call and written plan",
+    "Full URL report each month"
+   ],
+   "is_featured": false,
+   "badge": null,
+   "cta_label": "Get started",
+   "sort_order": 3,
+   "tag": "Enterprise"
+  }
+ ],
+ "faqs": [
+  {
+   "question": "What is included in a campaign?",
+   "answer": "Guest posts, niche edits and the outreach behind them. You receive live URLs against the volume we agreed. Rankings can improve over time; they are not guaranteed.",
+   "sort_order": 1
+  },
+  {
+   "question": "Do you still do link building in 2026?",
+   "answer": "Yes. Relevant editorial links remain a core ranking signal. The difference is quality: topical fit and real publishers matter more than buying volume.",
+   "sort_order": 2
+  },
+  {
+   "question": "Can I start with one month?",
+   "answer": "Yes. Starter (£399), Growth (£799) and Authority (£1,490) can be billed as a single month. Continue monthly if the work is a fit, or stop.",
+   "sort_order": 3
+  },
+  {
+   "question": "How do you report the work?",
+   "answer": "With live URLs, the referring domain and the anchor that went live. You can check every placement yourself.",
+   "sort_order": 4
+  },
+  {
+   "question": "Which niches do you not take on by default?",
+   "answer": "Gambling, adult and pharmaceutical campaigns are quoted separately or declined. If we cannot place the work cleanly, we say so before you pay.",
+   "sort_order": 5
+  }
+ ],
+ "items": [
+  {
+   "type": "trait",
+   "title": "Approach",
+   "body": "Manual outreach to relevant publishers — not PBNs or link farms",
+   "meta": null
+  },
+  {
+   "type": "trait",
+   "title": "Delivery",
+   "body": "Guest posts and niche edits, reported with live URLs",
+   "meta": null
+  },
+  {
+   "type": "trait",
+   "title": "Fit",
+   "body": "Built for B2B and SaaS teams that want coverage they can explain",
+   "meta": null
+  },
+  {
+   "type": "reason",
+   "title": "Stronger search visibility",
+   "body": "Relevant backlinks remain one of the clearest signals that your pages deserve to rank. We focus on placements that support the topics you already publish.",
+   "meta": null
+  },
+  {
+   "type": "reason",
+   "title": "Authority in your niche",
+   "body": "A mention on a site that covers your industry is more useful than a high score on an unrelated blog. Every campaign is built around topical fit.",
+   "meta": null
+  },
+  {
+   "type": "reason",
+   "title": "Referral traffic, not just a crawl",
+   "body": "We target publishers with real readers. That can send qualified visitors as well as a ranking signal — volume without relevance is not the goal.",
+   "meta": null
+  },
+  {
+   "type": "about_point",
+   "title": "White-hat methods",
+   "body": "No private blog networks, no sitewide footer links, no bulk marketplaces.",
+   "meta": null
+  },
+  {
+   "type": "about_point",
+   "title": "Transparent reporting",
+   "body": "You see the live page, not a dashboard of invented metrics.",
+   "meta": null
+  },
+  {
+   "type": "process",
+   "title": "Brief",
+   "body": "Share your site, target pages and markets. We confirm what we can place, what we will skip, and the package that fits.",
+   "meta": null
+  },
+  {
+   "type": "process",
+   "title": "Outreach",
+   "body": "Writers and outreach specialists work to your brief. Publishers still have to accept the piece — we do not invent placements to fill a quota.",
+   "meta": null
+  },
+  {
+   "type": "process",
+   "title": "Placement",
+   "body": "Guest posts and niche edits go live against the agreed volume, on sites we can explain in the report.",
+   "meta": null
+  },
+  {
+   "type": "process",
+   "title": "Reporting",
+   "body": "You receive live URLs as work completes. Rankings can follow over time; the deliverable is the coverage we placed.",
+   "meta": null
+  },
+  {
+   "type": "standard",
+   "title": "Manual Outreach",
+   "body": "Zero automated mail merges or templated spam blasts. Every pitch is individually researched, written, and negotiated with actual site editors and contributing journalists.",
+   "meta": "handshake"
+  },
+  {
+   "type": "standard",
+   "title": "Real Editorial Metrics",
+   "body": "Third-party verified organic search volume (Ahrefs > 1,000/mo baseline), minimum DR 35–85+, clean multi-year traffic history, and zero algorithmic penalties.",
+   "meta": "analytics"
+  },
+  {
+   "type": "standard",
+   "title": "Guaranteed Live URLs",
+   "body": "You review every live article URL, anchor context, and Google indexation status. Full 12-month replacement guarantee if a publisher edits or alters coverage.",
+   "meta": "verified"
+  },
+  {
+   "type": "accept",
+   "title": "Real Verified Organic Search Traffic",
+   "body": "Every site must exhibit at least 1,000+ monthly Google organic visitors according to Ahrefs/Semrush, proving search engine trust.",
+   "meta": null
+  },
+  {
+   "type": "accept",
+   "title": "Natural Editorial Voice & Genuine Audience",
+   "body": "Publications with recognizable editorial teams, regular reader comments, active newsletter communities, and authentic brand identity.",
+   "meta": null
+  },
+  {
+   "type": "accept",
+   "title": "Strict Topical Relevance",
+   "body": "Sites focused on a clear, distinct vertical that shares audience synergy with your product or commercial offering.",
+   "meta": null
+  },
+  {
+   "type": "accept",
+   "title": "Balanced Outbound Link Profile",
+   "body": "A healthy ratio of inbound vs. outbound links, with no signs of rampant or unchecked link selling.",
+   "meta": null
+  },
+  {
+   "type": "reject",
+   "title": "Private Blog Networks (PBNs)",
+   "body": "Expired domains revived strictly to pass authority. We utilize automated fingerprinting to detect and exclude PBN clusters.",
+   "meta": null
+  },
+  {
+   "type": "reject",
+   "title": "Public 'Write For Us' Link Farms",
+   "body": "Sites displaying public submission portals that sell cheap guest posts to anyone with a credit card. Search algorithms devalue these instantly.",
+   "meta": null
+  },
+  {
+   "type": "reject",
+   "title": "Multi-Niche Generalist Blogs",
+   "body": "Platforms publishing articles on Forex, casino games, kitchen remodeling, and crypto side-by-side with zero thematic cohesion.",
+   "meta": null
+  },
+  {
+   "type": "reject",
+   "title": "Penalized or Trajectory-Plummeting Domains",
+   "body": "Websites that suffered dramatic visibility collapse during recent Google core updates or spam algorithm refreshes.",
+   "meta": null
+  },
+  {
+   "type": "stage",
+   "title": "Strategy & URL Mapping",
+   "body": "We audit your existing backlink profile, identify keyword gaps, and map out target landing pages paired with balanced anchor text distributions.",
+   "meta": "Approved Target Strategy Blueprint"
+  },
+  {
+   "type": "stage",
+   "title": "Prospecting & Outreach",
+   "body": "Our researchers build a bespoke prospect database in your sector, verifying traffic curves and pitching relevant angles directly to site editors.",
+   "meta": "Pre-Approved Publisher Shortlist"
+  },
+  {
+   "type": "stage",
+   "title": "Editorial Integration",
+   "body": "Expert content specialists draft in-depth, valuable pieces that align seamlessly with host publication standards and incorporate your designated anchor naturally.",
+   "meta": "Final Draft Submission & Acceptance"
+  },
+  {
+   "type": "stage",
+   "title": "Verification & Reporting",
+   "body": "Upon publication, our QA checks do-follow tags, anchor parameters, and Google indexation status before updating your real-time reporting portal.",
+   "meta": "Live URL & Monthly Performance Audit"
+  }
+ ],
+ "posts": [
+  {
+   "title": "Why Are Backlinks Important for SEO?",
+   "slug": "why-are-backlinks-important-for-seo",
+   "focus_keyword": "backlinks for SEO",
+   "meta_title": "Why Are Backlinks Important for SEO? | Backylinks",
+   "meta_description": "Backlinks for SEO act as citations from other sites. Learn why relevant links still matter, how search engines read them and how to build them safely.",
+   "excerpt": "Search engines treat relevant links as evidence that a page is worth citing. Here is how that fits a real SEO campaign.",
+   "published_at": "2024-10-22 09:00:00",
+   "content": "<p>Backlinks for SEO work like citations. When a respected site in your field links to one of your pages, it tells search engines that someone else considered your content worth referencing. That is why links remain one of the clearest signals used to understand which pages deserve to rank.</p><h2>How search engines read a backlink</h2><p>A link is more than a pathway between two pages. Search engines use it to discover new URLs, to understand what the target page is about from the surrounding words and anchor text, and to judge how much trust a page has earned across the web. One link from a relevant publisher with a real audience carries far more meaning than dozens from unrelated pages that exist only to sell placements.</p><p>Relevance matters as much as authority. A mention on a site that covers your industry is a stronger signal than a mention on a general site with a high score, because the topic of the linking page supports the topic of yours.</p><h2>What good backlinks give you</h2><p>The benefits go beyond rankings. A well-placed link can send qualified visitors, introduce your brand to a new audience and make your content easier for other writers to find and cite. When links come from editorial content, each one also acts as a small endorsement that readers can see.</p><ul><li>Stronger visibility for the topics you already publish about</li><li>Referral traffic from readers who trust the publisher</li><li>Authority that supports your key product and service pages</li></ul><h2>How backlinks fit into a real SEO campaign</h2><p>Links work best alongside the basics: useful pages, a clean site structure and content that answers real questions. Before you start outreach, make sure the pages you want to promote deserve attention. Then plan placements around those pages, keep anchor text natural and measure what happens over time rather than expecting overnight movement.</p><p>It is also worth reading Google's own guidance on <a href=\"https://developers.google.com/search/docs/essentials/spam-policies\">spam policies</a>, which explains what counts as link spam. Staying on the right side of those rules protects the work you have already done.</p><h2>Start with relevance, not volume</h2><p>The safest approach is slow and specific: choose publishers your customers already read, write something worth citing and report every placement with a live URL. If you want help planning that, see our <a href=\"/services\">link building services</a> or compare the <a href=\"/#pricing\">monthly packages</a>. The goal is coverage you can explain to anyone, not a long list of links you hope nobody checks.</p>"
+  },
+  {
+   "title": "High-Quality Backlinks Are Earned",
+   "slug": "high-quality-backlinks-are-earned",
+   "focus_keyword": "high-quality backlinks",
+   "meta_title": "High-Quality Backlinks Are Earned, Not Bought | Backylinks",
+   "meta_description": "High-quality backlinks exist because a publisher had a reason to mention you. See what earns them and what you are really paying an agency for.",
+   "excerpt": "The best links exist because a publisher had a reason to mention you. Paying an agency is paying for that outreach work — not for a hidden paid widget.",
+   "published_at": "2024-10-22 10:00:00",
+   "content": "<p>High-quality backlinks have one thing in common: a publisher had a reason to mention you. Someone read your page, found it useful and decided their audience would benefit from seeing it. Everything else about a good link follows from that simple fact.</p><h2>What makes a link high quality</h2><p>Quality is a mix of relevance, audience and context. The linking site should cover a related topic, have readers who actually engage with it, and place the link inside content where it makes sense. A link that sits in the middle of a helpful paragraph is a very different signal from one pushed into a footer or sidebar.</p><h2>What an agency is really paying for</h2><p>When you pay an agency for link building, you are paying for the work that earns the mention. That includes research to find suitable publishers, a pitch that gives an editor a reason to reply, and an article or edit that fits the site. You are not paying for a hidden paid widget, and a trustworthy agency will say so plainly.</p><ul><li>Prospecting publishers that fit your topic and audience</li><li>Writing original content the publisher is glad to run</li><li>Negotiating the placement and checking it goes live</li><li>Reporting the live URL, the referring domain and the anchor used</li></ul><h2>Signs you are being sold something else</h2><p>Be cautious if a seller guarantees a fixed number of links in a few days, will not name the sites, or offers the same placement to anyone who pays. Easy purchases are usually weak signals, and some can cause harm. Ask for examples of live placements and check them yourself.</p><h2>How to earn links that last</h2><p>Publish content that deserves to be cited, such as original research, clear explanations and practical guides. Then make it easy for the right people to find it through targeted outreach. If you would like a team to handle that process, read how our <a href=\"/#pricing\">campaigns are priced</a> or look at the <a href=\"/services\">services we offer</a>. Earned links take longer than bought ones, but they are the ones still working years later.</p>"
+  },
+  {
+   "title": "What Makes a Bad Backlink?",
+   "slug": "what-makes-a-bad-backlink",
+   "focus_keyword": "bad backlink",
+   "meta_title": "What Makes a Bad Backlink? Warning Signs to Check | Backylinks",
+   "meta_description": "A bad backlink is easy to buy in bulk and has no real audience. Learn the warning signs, why they matter and how to check a placement before you pay.",
+   "excerpt": "If a link is easy for anyone to buy in bulk, it is usually a weak signal — and sometimes a harmful one.",
+   "published_at": "2024-10-22 11:00:00",
+   "content": "<p>A bad backlink is usually easy to spot once you know what to look for. If a link is simple for anyone to buy in bulk, it is a weak signal at best and, in some cases, a risky one. Understanding the warning signs helps you avoid wasting budget.</p><h2>Common warning signs</h2><p>Start with the site itself. Does it publish on one clear topic, or on everything from finance to home repair? Does it have real readers, an editorial team and fresh content? Sites that exist mainly to sell links tend to look the same: thin articles, no real audience and outbound links to unrelated businesses.</p><ul><li>Pages that accept paid posts from any topic with no editorial review</li><li>Sitewide footer or sidebar links that are not part of the content</li><li>Private blog networks built to pass authority between sites</li><li>Sudden bulk placements that arrive all at once</li></ul><h2>Why a bad backlink matters</h2><p>Search engines work hard to ignore manipulative links, so most low-value placements simply do nothing. The bigger concern is patterns that look like an attempt to manipulate rankings, which can attract manual action. You can read how Google describes this in its <a href=\"https://developers.google.com/search/docs/essentials/spam-policies\">spam policies</a>.</p><h2>How to check a placement before you pay</h2><p>Ask to see the live page and read it as a visitor would. Check whether the article is useful, whether the link fits naturally and whether the site has genuine traffic and a clear topic. Compare the referring domain with the subject of your own site. If the answer to any of these is no, walk away.</p><h2>What to do if you already have some</h2><p>Do not panic. Most poor links are simply ignored. Review your profile, remove placements you control and focus new effort on relevant publishers. If you want a second opinion on a campaign, our team can explain what we would place and what we would skip. Start with our <a href=\"/services\">services overview</a> and tell us what you need.</p>"
+  }
+ ]
+}
