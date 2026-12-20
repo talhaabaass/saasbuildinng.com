@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\ChatController;
 use App\Http\Controllers\Api\ContentItemController;
 use App\Http\Controllers\Api\DashboardController;
 use App\Http\Controllers\Api\FaqController;
@@ -58,6 +59,10 @@ Route::prefix('admin')->group(function () {
 
         Route::middleware('perm:inquiries.manage')->group(function () {
             Route::apiResource('inquiries', InquiryController::class)->only(['index', 'update', 'destroy']);
+            Route::get('chat/conversations', [ChatController::class, 'index']);
+            Route::get('chat/conversations/{conversation}/messages', [ChatController::class, 'messages']);
+            Route::post('chat/conversations/{conversation}/reply', [ChatController::class, 'reply']);
+            Route::post('chat/conversations/{conversation}/close', [ChatController::class, 'close']);
         });
 
         Route::middleware('perm:seo.view')->group(function () {

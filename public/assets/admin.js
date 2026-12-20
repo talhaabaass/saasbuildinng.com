@@ -8,6 +8,7 @@
   const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const token = () => localStorage.getItem('bl_token');
   let user = null;
+  let chatTimer = null;
   // True when the signed-in user holds ANY of the given permissions (admins hold '*').
   const can = (...p) => { const have = (user && user.permissions) || []; return have.includes('*') || p.some((x) => have.includes(x)); };
   let view = null; // element where pages render
@@ -87,6 +88,7 @@
     ['pages', 'travel_explore', 'Pages SEO', ['pages.manage']],
     ['redirects', 'alt_route', 'Redirects & 404s', ['redirects.manage']],
     ['inquiries', 'mail', 'Inquiries', ['inquiries.manage']],
+    ['chat', 'chat', 'Live chat', ['inquiries.manage']],
     ['users', 'group', 'Users & roles', ['users.manage']],
     ['settings', 'tune', 'Site settings', ['settings.manage', 'settings.seo']],
     ['account', 'person', 'My account', []],
@@ -619,6 +621,179 @@
     $$('[data-del]').forEach((b) => (b.onclick = async () => { if (!confirm('Delete this inquiry?')) return; try { await api('/inquiries/' + b.dataset.del, { method: 'DELETE' }); toast('Deleted'); inquiries(); } catch (e) { toast(e.message, 'err'); } }));
   }
 
+  /* ---------- Live chat ---------- */
+  let chatSelectedId = null;
+  let chatAfter = 0;
+  let chatConversations = [];
+
+  async function chatInbox() {
+    loading();
+    view.innerHTML = header('Live chat', 'Reply to website visitors in real time.') +
+      `<div class="grid lg:grid-cols-[340px_minmax(0,1fr)] gap-4 h-[calc(100vh-180px)] min-h-[560px]">
+        <aside class="${CARD} flex flex-col overflow-hidden rounded-2xl">
+          <div class="px-4 py-3 border-b border-border-hairline flex items-center justify-between">
+            <span class="font-label-md text-label-md uppercase text-secondary">Conversations</span>
+            <span id="chat-count" class="px-2 py-0.5 rounded-full bg-surface-container text-secondary font-label-numeric text-label-numeric">0</span>
+          </div>
+          <div id="chat-list" class="overflow-y-auto flex-1">
+            <div class="p-6 text-center text-secondary font-body-sm text-body-sm">Loading conversations…</div>
+          </div>
+        </aside>
+        <section class="${CARD} flex flex-col overflow-hidden rounded-2xl">
+          <div id="chat-header" class="px-5 py-4 border-b border-border-hairline flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+              <span class="material-symbols-outlined">chat</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-semibold text-text-primary">Select a conversation</p>
+              <p class="font-body-sm text-body-sm text-secondary">Choose a visitor from the list to reply.</p>
+            </div>
+          </div>
+          <div id="chat-messages" class="flex-1 overflow-y-auto p-5 flex flex-col gap-3 bg-surface-ivory">
+            <div class="m-auto max-w-sm text-center text-secondary">
+              <span class="material-symbols-outlined text-[44px] text-outline">forum</span>
+              <p class="mt-2 font-semibold text-text-primary">No conversation selected</p>
+              <p class="mt-1 font-body-sm text-body-sm">Select a conversation to view and send messages.</p>
+            </div>
+          </div>
+          <form id="chat-reply" class="p-3 border-t border-border-hairline bg-surface-clean">
+            <div class="flex items-end gap-2">
+              <textarea id="chat-body" rows="1" maxlength="2000" required disabled class="${INPUT} resize-none rounded-xl" placeholder="Select a conversation to reply…"></textarea>
+              <button id="chat-send" type="submit" disabled class="h-11 px-5 rounded-xl bg-text-primary text-surface-clean font-semibold hover:bg-primary disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px]">send</span><span>Send</span>
+              </button>
+            </div>
+            <p class="mt-2 text-right font-body-sm text-body-sm text-secondary">Press Ctrl + Enter to send</p>
+          </form>
+        </section>
+      </div>`;
+
+    const listEl = $('#chat-list');
+    const messagesEl = $('#chat-messages');
+    const headerEl = $('#chat-header');
+    const bodyEl = $('#chat-body');
+    const sendEl = $('#chat-send');
+
+    const selectedConversation = () => chatConversations.find((c) => c.id === chatSelectedId);
+
+    const renderHeader = () => {
+      const conversation = selectedConversation();
+      if (! conversation) {
+        headerEl.innerHTML = `<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary"><span class="material-symbols-outlined">chat</span></div><div class="min-w-0"><p class="font-semibold text-text-primary">Select a conversation</p><p class="font-body-sm text-body-sm text-secondary">Choose a visitor from the list to reply.</p></div>`;
+        bodyEl.disabled = true;
+        bodyEl.placeholder = 'Select a conversation to reply…';
+        sendEl.disabled = true;
+        return;
+      }
+      const name = conversation.name || conversation.email || 'Website visitor';
+      headerEl.innerHTML = `<div class="w-10 h-10 rounded-full bg-accent-emerald-soft text-accent-emerald-deep flex items-center justify-center font-semibold">${esc(name.charAt(0).toUpperCase())}</div><div class="min-w-0 flex-1"><p class="font-semibold text-text-primary truncate">${esc(name)}</p><p class="font-body-sm text-body-sm text-secondary truncate">${esc(conversation.email || 'Website visitor')} · ${conversation.status === 'closed' ? 'Closed' : 'Active'}</p></div><span class="w-2.5 h-2.5 rounded-full ${conversation.status === 'closed' ? 'bg-secondary' : 'bg-primary-container'}"></span>`;
+      bodyEl.disabled = false;
+      bodyEl.placeholder = `Message ${name}…`;
+      sendEl.disabled = false;
+    };
+
+    const renderConversations = () => {
+      $('#chat-count').textContent = String(chatConversations.length);
+      listEl.innerHTML = chatConversations.length ? chatConversations.map((c) => {
+        const name = c.name || c.email || 'Website visitor';
+        const latest = c.messages && c.messages[0] ? c.messages[0].body : 'No messages yet';
+        return `<button type="button" data-chat-id="${c.id}" class="w-full text-left px-4 py-4 border-b border-border-hairline transition-colors ${chatSelectedId === c.id ? 'bg-accent-emerald-soft border-l-4 border-l-primary' : 'hover:bg-surface-container-low'}">
+          <span class="flex items-center justify-between gap-2"><strong class="text-text-primary truncate">${esc(name)}</strong>${c.unread_count ? `<span class="min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary text-center text-[11px] leading-5">${c.unread_count}</span>` : ''}</span>
+          <span class="block mt-1 text-secondary font-body-sm text-body-sm truncate">${esc(latest)}</span>
+          <span class="block mt-1 text-secondary font-body-sm text-body-sm">${c.last_message_at ? esc(new Date(c.last_message_at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })) : 'New conversation'}</span>
+        </button>`;
+      }).join('') : `<div class="p-8 text-center text-secondary"><span class="material-symbols-outlined text-[40px]">forum</span><p class="mt-2 font-semibold text-text-primary">No messages yet</p><p class="mt-1 font-body-sm text-body-sm">New website chats will appear here.</p></div>`;
+
+      $$('[data-chat-id]', listEl).forEach((button) => {
+        button.onclick = () => selectConversation(Number(button.dataset.chatId));
+      });
+    };
+
+    const loadConversations = async () => {
+      try {
+        const data = await api('/chat/conversations');
+        chatConversations = data.data || [];
+        if (! chatSelectedId && chatConversations.length) chatSelectedId = chatConversations[0].id;
+        if (chatSelectedId && ! chatConversations.some((c) => c.id === chatSelectedId)) chatSelectedId = null;
+        renderConversations();
+        renderHeader();
+        if (chatSelectedId && ! messagesEl.dataset.loaded) {
+          await loadMessages(true);
+        }
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    };
+
+    const loadMessages = async (initial = false) => {
+      if (! chatSelectedId) return;
+      try {
+        const data = await api(`/chat/conversations/${chatSelectedId}/messages?after=${initial ? 0 : chatAfter}`);
+        if (initial) {
+          messagesEl.innerHTML = '';
+          chatAfter = 0;
+        }
+        (data.messages || []).forEach((m) => {
+          const div = document.createElement('div');
+          const admin = m.sender_type === 'admin';
+          div.className = `max-w-[82%] px-4 py-3 rounded-2xl font-body-sm text-body-sm ${admin ? 'self-end bg-text-primary text-surface-clean rounded-br-sm' : 'self-start bg-surface-container text-text-primary rounded-bl-sm'}`;
+          div.innerHTML = `<span class="block mb-1 opacity-70 font-label-numeric text-label-numeric">${admin ? 'You' : 'Visitor'}</span><p class="whitespace-pre-wrap break-words">${esc(m.body)}</p><span class="block mt-1 opacity-60 text-[10px]">${esc(new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))}</span>`;
+          messagesEl.appendChild(div);
+          chatAfter = Math.max(chatAfter, m.id);
+        });
+        messagesEl.dataset.loaded = '1';
+        if (initial || data.messages?.length) messagesEl.scrollTop = messagesEl.scrollHeight;
+      } catch (e) {
+        toast(e.message, 'err');
+      }
+    };
+
+    async function selectConversation(id) {
+      chatSelectedId = id;
+      chatAfter = 0;
+      delete messagesEl.dataset.loaded;
+      messagesEl.innerHTML = `<div class="m-auto text-secondary font-body-sm text-body-sm">Loading messages…</div>`;
+      renderConversations();
+      renderHeader();
+      await loadMessages(true);
+      bodyEl.focus();
+    }
+
+    $('#chat-reply').onsubmit = async (e) => {
+      e.preventDefault();
+      if (! chatSelectedId) return;
+      const body = bodyEl.value.trim();
+      if (! body) return;
+      sendEl.disabled = true;
+      sendEl.innerHTML = '<span class="material-symbols-outlined text-[20px] animate-spin">progress_activity</span><span>Sending</span>';
+      try {
+        await api(`/chat/conversations/${chatSelectedId}/reply`, { method: 'POST', body: { message: body } });
+        bodyEl.value = '';
+        await loadMessages(true);
+        await loadConversations();
+        bodyEl.focus();
+      } catch (err) {
+        toast(err.message, 'err');
+      } finally {
+        sendEl.disabled = false;
+        sendEl.innerHTML = '<span class="material-symbols-outlined text-[20px]">send</span><span>Send</span>';
+      }
+    };
+
+    bodyEl.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        e.preventDefault();
+        $('#chat-reply').requestSubmit();
+      }
+    });
+
+    await loadConversations();
+    chatTimer = window.setInterval(() => {
+      loadConversations();
+      loadMessages(false);
+    }, 2500);
+  }
+
   /* ---------- Settings ---------- */
   async function settings(groupKey) {
     loading();
@@ -744,12 +919,17 @@
     [/^\/pages\/new\/(about|privacy-policy|terms-and-conditions)$/, (m) => ['pages', () => pageForm('new/' + m[1])]],
     [/^\/pages\/(\d+)$/, (m) => ['pages', () => pageForm(m[1])]],
     [/^\/inquiries$/, () => ['inquiries', inquiries]],
+    [/^\/chat$/, () => ['chat', chatInbox]],
     [/^\/users$/, () => ['users', usersList]],
     [/^\/users\/(new|\d+)$/, (m) => ['users', () => userForm(m[1])]],
     [/^\/settings(?:\/(\w+))?$/, (m) => ['settings', () => settings(m[1])]],
     [/^\/account$/, () => ['account', account]],
   ];
   async function route() {
+    if (chatTimer) {
+      window.clearInterval(chatTimer);
+      chatTimer = null;
+    }
     const path = location.hash.replace(/^#/, '') || '/dashboard';
     for (const [re, build] of ROUTES) {
       const m = path.match(re);
