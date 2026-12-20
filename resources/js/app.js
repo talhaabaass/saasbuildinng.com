@@ -25,7 +25,47 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     initChatWidget();
+    initMobileMenu();
 });
+
+function initMobileMenu() {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const panel = document.getElementById('mobile-nav');
+    const overlay = document.getElementById('mobile-menu-overlay');
+    const close = document.getElementById('mobile-menu-close');
+    if (! toggle || ! panel || ! overlay || ! close) return;
+
+    let previousOverflow = '';
+
+    const setOpen = (open) => {
+        panel.classList.toggle('translate-x-full', !open);
+        panel.setAttribute('aria-hidden', String(!open));
+        toggle.setAttribute('aria-expanded', String(open));
+        overlay.hidden = !open;
+
+        if (open) {
+            previousOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+            close.focus();
+        } else {
+            document.body.style.overflow = previousOverflow;
+        }
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    close.addEventListener('click', () => setOpen(false));
+    overlay.addEventListener('click', () => setOpen(false));
+    panel.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            toggle.focus();
+        }
+    });
+    window.matchMedia('(min-width: 1024px)').addEventListener('change', (event) => {
+        if (event.matches) setOpen(false);
+    });
+}
 
 function initChatWidget() {
     const widget = document.getElementById('chat-widget');
