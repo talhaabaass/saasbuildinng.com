@@ -159,16 +159,22 @@ class AdminPanelTest extends TestCase
 
     // ---- redirects & 404 monitor ------------------------------------------------------
 
+    public function test_legacy_insights_urls_redirect_to_blogs(): void
+    {
+        $this->get('/insights')->assertRedirect('/blogs')->assertStatus(301);
+        $this->get('/insights/seo-guide')->assertRedirect('/blogs/seo-guide')->assertStatus(301);
+    }
+
     public function test_changing_a_live_post_slug_creates_a_301_redirect(): void
     {
         $this->actAs('editor');
         $id = $this->postJson('/api/admin/posts', $this->postData(['title' => 'Old title', 'status' => 'published']))->json('data.id');
-        $this->get('/insights/old-title')->assertOk();
+        $this->get('/blogs/old-title')->assertOk();
 
         $this->putJson("/api/admin/posts/$id", $this->postData(['title' => 'Old title', 'slug' => 'new-title', 'status' => 'published']))->assertOk();
 
-        $this->get('/insights/old-title')->assertRedirect('/insights/new-title')->assertStatus(301);
-        $this->get('/insights/new-title')->assertOk();
+        $this->get('/blogs/old-title')->assertRedirect('/blogs/new-title')->assertStatus(301);
+        $this->get('/blogs/new-title')->assertOk();
         $this->assertSame(1, Redirect::first()->hits);
     }
 
@@ -267,14 +273,14 @@ class AdminPanelTest extends TestCase
         Post::create($this->postData(['slug' => 'seo-post', 'status' => 'published', 'published_at' => now()->subDay(), 'author_id' => $author->id,
             'content' => '<p>Hi</p><img src="/a.png" alt="a">', 'cover_image' => '/storage/c.jpg', 'cover_alt' => 'cover']));
 
-        $this->get('/insights/seo-post')->assertOk()
+        $this->get('/blogs/seo-post')->assertOk()
             ->assertSee('BreadcrumbList', false)->assertSee('"Person"', false)->assertSee('Jane Author', false)
             ->assertSee('twitter:image"', false)->assertSee('og:image:alt', false)
             ->assertSee('loading="lazy" decoding="async"', false)
             ->assertSee('index, follow, max-image-preview:large', false);
 
         Post::where('slug', 'seo-post')->update(['noindex' => true, 'canonical_url' => 'https://other.test/x']);
-        $this->get('/insights/seo-post')->assertSee('noindex, nofollow', false)->assertSee('href="https://other.test/x"', false);
+        $this->get('/blogs/seo-post')->assertSee('noindex, nofollow', false)->assertSee('href="https://other.test/x"', false);
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('seo-post', false);
     }
 
@@ -287,15 +293,15 @@ class AdminPanelTest extends TestCase
         $this->get('/robots.txt')->assertOk()->assertSee('Disallow: /private', false)->assertSee('Sitemap:', false)->assertSee('Disallow: /admin', false);
     }
 
-    public function test_insights_pagination_has_own_canonical_and_prev_next(): void
+    public function test_blogs_pagination_has_own_canonical_and_prev_next(): void
     {
         for ($i = 1; $i <= 11; $i++) {
             Post::create($this->postData(['title' => "Post $i", 'slug' => "post-$i", 'status' => 'published', 'published_at' => now()->subMinutes($i)]));
         }
-        $this->get('/insights?page=2')->assertOk()
-            ->assertSee('rel="canonical" href="'.url('/insights?page=2').'"', false)
+        $this->get('/blogs?page=2')->assertOk()
+            ->assertSee('rel="canonical" href="'.url('/blogs?page=2').'"', false)
             ->assertSee('rel="prev"', false)->assertDontSee('rel="next"', false)->assertSee('Page 2', false);
-        $this->get('/insights')->assertSee('rel="next"', false);
+        $this->get('/blogs')->assertSee('rel="next"', false);
     }
 
     public function test_post_seo_score_weights_total_100_and_flag_noindex(): void

@@ -4,7 +4,7 @@
         ['About', route('about'), request()->routeIs('about')],
         ['Services', route('services'), request()->routeIs('services')],
         ['Pricing', route('home').'#pricing', false],
-        ['Blogs', route('insights'), request()->routeIs('insights', 'post')],
+        ['Blogs', route('blogs'), request()->routeIs('blogs', 'post')],
         ['FAQ', route('home').'#faq', false],
     ];
 @endphp

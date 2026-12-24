@@ -28,7 +28,7 @@ class SiteContentSeeder extends Seeder
         $pages = [
             ['home', 'Home', 'Backylinks | Link Building for B2B & SaaS Companies', 'Relevant backlinks from real publishers. Backylinks plans, writes and places guest posts and niche edits for B2B and SaaS brands, with live URLs reported.'],
             ['services', 'Services', 'Link Building Services: Guest Posts & Niche Edits', 'Explore editorial link building services: guest posts, niche edits, digital PR, SaaS outreach and competitor intercepts, all manually placed on real sites.'],
-            ['insights', 'Insights', 'Link Building Insights and SEO Guides | Backylinks', 'Practical articles on backlinks, link quality and editorial outreach from the Backylinks team. Learn what earns links and what to avoid before you buy.'],
+            ['blogs', 'Blogs', 'Link Building Blogs and SEO Guides | Backylinks', 'Practical articles on backlinks, link quality and editorial outreach from the Backylinks team. Learn what earns links and what to avoid before you buy.'],
         ];
         foreach ($pages as [$slug, $title, $mt, $md]) {
             Page::firstOrCreate(['slug' => $slug], ['title' => $title, 'meta_title' => $mt, 'meta_description' => $md]);

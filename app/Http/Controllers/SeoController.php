@@ -26,7 +26,7 @@ class SeoController extends Controller
             'home' => url('/'),
             'about' => route('about'),
             'services' => route('services'),
-            'insights' => route('insights'),
+            'blogs' => route('blogs'),
             'privacy-policy' => route('privacy'),
             'terms-and-conditions' => route('terms'),
         ] as $slug => $loc) {
@@ -35,7 +35,7 @@ class SeoController extends Controller
             }
             $page = Page::bySlug($slug);
             $lastmod = $page?->updated_at;
-            if ($latestPost && in_array($slug, ['home', 'insights'], true) && (! $lastmod || $latestPost->gt($lastmod))) {
+            if ($latestPost && in_array($slug, ['home', 'blogs'], true) && (! $lastmod || $latestPost->gt($lastmod))) {
                 $lastmod = $latestPost;
             }
             $urls[] = ['loc' => $loc, 'lastmod' => $lastmod, 'priority' => $slug === 'home' ? '1.0' : (in_array($slug, ['privacy-policy', 'terms-and-conditions'], true) ? '0.6' : '0.8'), 'image' => null];
@@ -45,7 +45,7 @@ class SeoController extends Controller
             if ($image && str_starts_with($image, '/')) {
                 $image = url($image);
             }
-            $urls[] = ['loc' => url('/insights/'.$post->slug), 'lastmod' => $post->updated_at, 'priority' => '0.6',
+            $urls[] = ['loc' => url('/blogs/'.$post->slug), 'lastmod' => $post->updated_at, 'priority' => '0.6',
                 'image' => $image && preg_match('#^https?://#i', $image) ? ['loc' => $image, 'title' => $post->cover_alt ?: $post->title] : null];
         }
 

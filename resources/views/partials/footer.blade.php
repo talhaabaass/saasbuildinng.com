@@ -10,17 +10,15 @@
                 <p class="font-body-md text-body-md text-surface-variant max-w-md leading-relaxed">{{ $s['footer_text'] }}</p>
                 <div class="mt-6">@include('partials.social-links')</div>
             </div>
-
             <div class="col-span-4 md:col-span-2 min-w-0">
                 <span class="font-label-md text-label-md uppercase tracking-widest text-surface-variant">Explore</span>
                 <ul class="mt-5 flex flex-col gap-3 font-body-sm text-body-sm">
                     <li><a class="hover:text-primary-fixed" href="{{ route('about') }}">About</a></li>
                     <li><a class="hover:text-primary-fixed" href="{{ route('services') }}">Services</a></li>
-                    <li><a class="hover:text-primary-fixed" href="{{ route('insights') }}">Insights</a></li>
+                    <li><a class="hover:text-primary-fixed" href="{{ route('blogs') }}">Blogs</a></li>
                     <li><a class="hover:text-primary-fixed" href="{{ route('home') }}#pricing">Pricing</a></li>
                 </ul>
             </div>
-
             <div class="col-span-4 md:col-span-2 min-w-0">
                 <span class="font-label-md text-label-md uppercase tracking-widest text-surface-variant">Legal</span>
                 <ul class="mt-5 flex flex-col gap-3 font-body-sm text-body-sm">

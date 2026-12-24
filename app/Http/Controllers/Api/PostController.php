@@ -114,10 +114,10 @@ class PostController extends CrudController
 
         // Keep old links alive: changing the slug of a live post creates a 301 from the old URL.
         if ($model && $model->status === 'published' && $model->slug !== $data['slug']) {
-            Redirect::where('from_path', '/insights/'.$data['slug'])->delete();
+            Redirect::where('from_path', '/blogs/'.$data['slug'])->delete();
             Redirect::updateOrCreate(
-                ['from_path' => '/insights/'.$model->slug],
-                ['to_url' => '/insights/'.$data['slug'], 'status_code' => 301, 'is_active' => true, 'note' => 'Automatic: post URL changed']
+                ['from_path' => '/blogs/'.$model->slug],
+                ['to_url' => '/blogs/'.$data['slug'], 'status_code' => 301, 'is_active' => true, 'note' => 'Automatic: post URL changed']
             );
         }
 

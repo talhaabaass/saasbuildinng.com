@@ -172,10 +172,10 @@
     <div class="max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-space-2xl">
             <div>
-                <span class="font-label-md text-label-md uppercase tracking-widest text-accent-emerald-deep">{{ $s['insights_eyebrow'] }}</span>
-                <h2 class="mt-3 font-headline-lg text-headline-lg font-semibold text-text-primary">{{ $s['insights_title'] }}</h2>
+                <span class="font-label-md text-label-md uppercase tracking-widest text-accent-emerald-deep">{{ $s['blogs_eyebrow'] }}</span>
+                <h2 class="mt-3 font-headline-lg text-headline-lg font-semibold text-text-primary">{{ $s['blogs_title'] }}</h2>
             </div>
-            <a class="inline-flex items-center gap-2 font-body-md text-body-sm font-semibold text-text-primary" href="{{ route('insights') }}">{{ $s['insights_link'] }} <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
+            <a class="inline-flex items-center gap-2 font-body-md text-body-sm font-semibold text-text-primary" href="{{ route('blogs') }}">{{ $s['blogs_link'] }} <span class="material-symbols-outlined text-[18px]">arrow_forward</span></a>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
             @foreach ($posts as $post) @include('partials.post-card', ['post' => $post]) @endforeach

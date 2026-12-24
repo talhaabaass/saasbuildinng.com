@@ -130,7 +130,7 @@ class SiteHealthAuditor
         $slugs = $posts->pluck('slug')->all();
         $broken = 0;
         foreach ($posts as $p) {
-            preg_match_all('#href=[\"\']/insights/([a-z0-9-]+)/?[\"\']#i', (string) $p->content, $m);
+            preg_match_all('#href=[\"\']/blogs/([a-z0-9-]+)/?[\"\']#i', (string) $p->content, $m);
             foreach ($m[1] as $slug) {
                 if (! in_array($slug, $slugs, true)) {
                     $broken++;

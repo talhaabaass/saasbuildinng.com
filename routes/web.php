@@ -8,8 +8,10 @@ use Illuminate\Support\Facades\Route;
 // ---- Public site (all content comes from the database) --------------------
 Route::get('/', [SiteController::class, 'home'])->name('home');
 Route::get('/services', [SiteController::class, 'services'])->name('services');
-Route::get('/insights', [SiteController::class, 'insights'])->name('insights');
-Route::get('/insights/{slug}', [SiteController::class, 'post'])->name('post');
+Route::get('/blogs', [SiteController::class, 'blogs'])->name('blogs');
+Route::get('/blogs/{slug}', [SiteController::class, 'post'])->name('post');
+Route::redirect('/insights', '/blogs', 301)->name('legacy.insights');
+Route::redirect('/insights/{slug}', '/blogs/{slug}', 301)->name('legacy.insight-post');
 Route::get('/about', [SiteController::class, 'about'])->name('about');
 Route::get('/privacy-policy', [SiteController::class, 'privacy'])->name('privacy');
 Route::get('/terms-and-conditions', [SiteController::class, 'terms'])->name('terms');

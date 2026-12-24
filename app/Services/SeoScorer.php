@@ -164,7 +164,7 @@ class SeoScorer
         $add('paragraphs', 'Paragraph length', $wordCount === 0 ? 'fail' : ($longestParagraph <= 150 ? 'pass' : ($longestParagraph <= 220 ? 'warn' : 'fail')), 3,
             $wordCount === 0 ? 'Write some content first.' : ($longestParagraph <= 150 ? 'Paragraphs are easy to scan.' : "Longest paragraph is $longestParagraph words. Split paragraphs over 150 words."));
 
-        $ownUrl = rtrim(url('/insights/'.$slug), '/');
+        $ownUrl = rtrim(url('/blogs/'.$slug), '/');
         $canonicalElsewhere = $canonical !== '' && strcasecmp($canonical, $ownUrl) !== 0;
         $add('indexable', 'Search engine visibility', $noindex ? 'fail' : ($canonicalElsewhere ? 'warn' : 'pass'), 3,
             $noindex ? 'This post is set to noindex and will not appear in search results.' : ($canonicalElsewhere ? 'The canonical URL points to a different page, so this post will not be indexed itself.' : 'The post can be indexed.'));

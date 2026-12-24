@@ -53,22 +53,22 @@ class SiteController extends Controller
         ]);
     }
 
-    public function insights()
+    public function blogs()
     {
         $posts = Post::published()->paginate(9);
         $page = $posts->currentPage();
-        $base = SeoMeta::for('insights');
+        $base = SeoMeta::for('blogs');
         $suffix = $page > 1 ? " – Page $page" : '';
 
-        return view('site.insights', [
-            'seo' => SeoMeta::for('insights', [
+        return view('site.blogs', [
+            'seo' => SeoMeta::for('blogs', [
                 // Every page of the list is its own canonical page, with its own title.
-                'canonical' => $page > 1 ? route('insights', ['page' => $page]) : route('insights'),
+                'canonical' => $page > 1 ? route('blogs', ['page' => $page]) : route('blogs'),
                 'title' => $base['title'].$suffix,
                 'description' => $page > 1 ? $base['description'].' (Page '.$page.')' : $base['description'],
                 'prev' => $posts->previousPageUrl(),
                 'next' => $posts->nextPageUrl(),
-                'schema' => [SeoMeta::breadcrumb([['Home', url('/')], ['Insights', route('insights')]])],
+                'schema' => [SeoMeta::breadcrumb([['Home', url('/')], ['Blogs', route('blogs')]])],
             ]),
             'posts' => $posts,
         ]);
@@ -95,7 +95,7 @@ class SiteController extends Controller
         $s = Setting::map();
         $image = $post->cover_image ?: ($s['og_image'] ?? '');
 
-        $seo = SeoMeta::for('insights', [
+        $seo = SeoMeta::for('blogs', [
             'title' => $post->meta_title ?: $post->title,
             'description' => $post->meta_description ?: $post->excerpt,
             'canonical' => $post->canonical_url ?: $post->url,
@@ -105,7 +105,7 @@ class SiteController extends Controller
             'type' => 'article',
             'published' => $post->published_at?->toIso8601String(),
             'modified' => $post->updated_at?->toIso8601String(),
-            'schema' => [SeoMeta::breadcrumb([['Home', url('/')], ['Insights', route('insights')], [$post->title, $post->url]]), [
+            'schema' => [SeoMeta::breadcrumb([['Home', url('/')], ['Blogs', route('blogs')], [$post->title, $post->url]]), [
                 '@context' => 'https://schema.org',
                 '@type' => 'Article',
                 'headline' => $post->title,

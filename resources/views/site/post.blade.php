@@ -7,7 +7,7 @@
             <nav class="font-body-sm text-body-sm text-surface-variant" aria-label="Breadcrumb">
                 <a href="{{ route('home') }}" class="hover:text-primary-fixed">Home</a>
                 <span class="mx-2">/</span>
-                <a href="{{ route('insights') }}" class="hover:text-primary-fixed">Insights</a>
+                <a href="{{ route('blogs') }}" class="hover:text-primary-fixed">Blogs</a>
             </nav>
             <time datetime="{{ $post->published_at?->toDateString() }}" class="block mt-8 font-label-md text-label-md text-primary-fixed uppercase tracking-wider">{{ $post->published_at?->format('F j, Y') }} · {{ $post->reading_minutes }} min read</time>
             <h1 class="mt-4 font-display text-display-mobile sm:text-display font-semibold tracking-tight leading-[1.05]">{{ $post->title }}</h1>

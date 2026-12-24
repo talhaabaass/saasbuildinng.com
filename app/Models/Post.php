@@ -30,7 +30,7 @@ class Post extends Model
 
     public function getUrlAttribute(): string
     {
-        return url('/insights/'.$this->slug);
+        return url('/blogs/'.$this->slug);
     }
 
     public function getReadingMinutesAttribute(): int
